@@ -1,0 +1,52 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def pathSum(self, root: TreeNode | None, targetSum: int) -> list[list[int]]:
+
+        # Store all valid root-to-leaf paths.
+        result = []
+
+        # Store the current path being explored.
+        path = []
+
+        def dfs(node, remaining):
+
+            # If the node is empty, stop the recursion.
+            if not node:
+                return
+
+            # Add the current node to the path.
+            path.append(node.val)
+
+            # Check if the current node is a leaf.
+            if node.left is None and node.right is None:
+
+                # Check whether the current path equals the target sum.
+                if remaining == node.val:
+
+                    # Save a copy of the valid path.
+                    result.append(path[:])
+
+            # Explore the left subtree with the reduced target.
+            dfs(node.left, remaining - node.val)
+
+            # Explore the right subtree with the reduced target.
+            dfs(node.right, remaining - node.val)
+
+            # Backtrack: remove the current node before returning.
+            path.pop()
+
+        # Start DFS from the root.
+        dfs(root, targetSum)
+
+        return result
+
+
+# Time Complexity: O(n + S), where S is the total size of the returned paths.
+# Space Complexity: O(h) — current path and recursive call stack.
+# Output Space: O(S) — stores copies of all valid paths.
