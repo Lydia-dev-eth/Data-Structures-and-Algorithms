@@ -95,7 +95,7 @@ Find the tastiest slice of a pizza: the best point `(x, y)` where the slice is e
 
 ```text
  ps4/
-├── ps4-solutions.tex
+├── ps4-template.tex
 ├── tastiest_slice.py
 ├── Set_AVL_Tree.py
 ├── AVL_Tree.py
@@ -104,7 +104,7 @@ Find the tastiest slice of a pizza: the best point `(x, y)` where the slice is e
 ```
 
 * `README.md` — overview and notes for this problem set
-* `ps4-solutions.tex` — completed written solutions using the MIT LaTeX template
+* `ps4-template.tex` — completed written solutions using the MIT LaTeX template
 * `tastiest_slice.py` — programming implementation using the MIT Python template
 * `Set_AVL_Tree.py`, `AVL_Tree.py` — provided tree code (not modified)
 * `tests.py` — provided tests for the programming portion
